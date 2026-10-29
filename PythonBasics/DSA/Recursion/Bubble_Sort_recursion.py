@@ -1,29 +1,24 @@
 
-
 arr = [5, 4, 3, 2, 1]
 
-# Set default n to None so it doesn't look for 'arr' during definition
-def bubble_sort(arr, n=None, index=0):
-    # Initialize n on the very first call
-    if n is None:
-        n = len(arr)
+def bubble_sort(arr, n, index=0):
 
-    # base-case:1 
-    if n == 1:
+    # Base case
+    if n <= 1:
         return
 
-    # base-case:2
+    # If one pass is complete, start the next pass
     if index == n - 1:
-        return bubble_sort(arr, n - 1, 0)
+        bubble_sort(arr, n - 1, 0)
+        return
 
-    # if this swap.
+    # Compare and swap neighboring elements
     if arr[index] > arr[index + 1]:
         arr[index], arr[index + 1] = arr[index + 1], arr[index]
 
-    # this thing is for all .
-    return bubble_sort(arr, n, index + 1)
+    # Continue the current pass
+    bubble_sort(arr, n, index + 1)
 
-bubble_sort(arr)
-print(arr)  # Output: [1, 2, 3, 4, 5]
-  
 
+bubble_sort(arr, len(arr))
+print(arr)
