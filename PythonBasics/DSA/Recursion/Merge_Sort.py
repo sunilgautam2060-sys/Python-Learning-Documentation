@@ -9,8 +9,9 @@ def merge_sort(arr):
         return arr
 
     mid=len(arr)//2
-    left=arr[:mid]
-    right=arr[mid:]
+    #divide the array to two part.
+    left=arr[:mid] #part one.
+    right=arr[mid:] #part two.
 
     #recursive calls.
     left_array=merge_sort(left)
@@ -20,6 +21,8 @@ def merge_sort(arr):
     #return the merged and sorted array to where it was called.
     #that function is merge_sort.
     
+    #that is conqueror means the array keeps dividing until the length of array becomes 1
+    #when it becomes 1 the sorting or conquering is done one by one .
     result_array=merge(left_array,right_array)
     return result_array
 

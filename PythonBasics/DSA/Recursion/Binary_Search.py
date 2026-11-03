@@ -1,6 +1,7 @@
 
 
 def search(List,target,start,end):
+    #base case stop the recursive call if start>end.
     if start>end:
         return -1
 
