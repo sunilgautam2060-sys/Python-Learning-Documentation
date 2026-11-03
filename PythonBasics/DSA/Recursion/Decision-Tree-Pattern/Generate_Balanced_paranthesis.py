@@ -9,7 +9,7 @@ def balanced_paranthesis(output,opening=n,closing=n):
         return
 
     #Recursive-case:1
-    if opening is not 0 :
+    if opening != 0 :
         #decision:1
         balanced_paranthesis(output+'(',opening-1,closing)
     
